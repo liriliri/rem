@@ -75,7 +75,7 @@ function isConfigEncrypted(password?: string): boolean {
       env.RCLONE_CONFIG_PASS = password
     }
 
-    childProcess.execSync(`"${rclonePath}" ${args.join(' ')}`, {
+    childProcess.execFileSync(rclonePath, args, {
       env,
       stdio: ['pipe', 'pipe', 'pipe'],
     })
